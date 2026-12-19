@@ -1138,6 +1138,119 @@ dialog.lightbox::backdrop{background:rgba(5,6,8,.88);backdrop-filter:blur(6px)}
   }
 }
 
+/* ============================================================
+   HIGHLIGHTS STRIP POLISH
+   Refines the feature tiles on tablet and mobile while keeping
+   the original labels, icons, colour palette and desktop strip.
+   ============================================================ */
+@media (min-width:681px) and (max-width:1020px){
+  .highlights .card{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:14px;
+    overflow:visible;
+    background:transparent;
+    border:0;
+    box-shadow:none;
+  }
+  .highlights li{
+    min-width:0;
+    min-height:124px;
+    padding:19px 18px;
+    gap:12px;
+    border:1px solid var(--line);
+    border-radius:18px;
+    background:linear-gradient(155deg,#fff 0%,#fffaf7 100%);
+    box-shadow:0 8px 22px rgba(12,13,16,.055);
+  }
+  .highlights li+li::before{display:none}
+  .highlights .hic{
+    width:46px;
+    height:46px;
+    flex:none;
+    border-radius:14px;
+    box-shadow:0 7px 16px rgba(242,107,29,.10);
+  }
+  .highlights b{font-size:.91rem;line-height:1.35}
+  .highlights li:last-child{
+    background:linear-gradient(135deg,#fff3e9 0%,#fffaf6 100%);
+    border-color:#f4d8c5;
+  }
+}
+
+@media (max-width:680px){
+  .highlights{margin-top:-36px}
+  .highlights .card{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:11px;
+    overflow:visible;
+    background:transparent;
+    border:0;
+    box-shadow:none;
+  }
+  .highlights li{
+    min-width:0;
+    min-height:126px;
+    padding:16px 15px;
+    gap:12px;
+    border:1px solid rgba(225,228,234,.95);
+    border-radius:17px;
+    background:linear-gradient(155deg,#fff 0%,#fffaf7 100%);
+    box-shadow:0 7px 20px rgba(12,13,16,.065);
+    transition:transform .28s var(--ease),box-shadow .28s var(--ease),border-color .28s var(--ease),background .28s var(--ease);
+  }
+  .highlights li+li::before{display:none}
+  .highlights .hic{
+    width:44px;
+    height:44px;
+    flex:none;
+    border-radius:13px;
+    box-shadow:0 6px 14px rgba(242,107,29,.11);
+  }
+  .highlights .hic .ic{width:21px;height:21px}
+  .highlights b{
+    font-size:.87rem;
+    line-height:1.34;
+    letter-spacing:-.01em;
+    text-wrap:balance;
+  }
+  .highlights li:last-child{
+    grid-column:1/-1;
+    min-height:82px;
+    flex-direction:row;
+    align-items:center;
+    gap:15px;
+    padding:15px 17px;
+    background:linear-gradient(110deg,#fff0e5 0%,#fff8f2 58%,#fff 100%);
+    border-color:#f1d3bf;
+  }
+  .highlights li:last-child .hic{width:46px;height:46px}
+  .highlights li:last-child b{font-size:.92rem}
+}
+
+@media (max-width:380px){
+  .highlights .card{gap:9px}
+  .highlights li{min-height:120px;padding:14px 12px;border-radius:15px}
+  .highlights .hic{width:40px;height:40px;border-radius:12px}
+  .highlights b{font-size:.8rem}
+  .highlights li:last-child{min-height:76px;padding:13px 14px}
+  .highlights li:last-child .hic{width:42px;height:42px}
+  .highlights li:last-child b{font-size:.86rem}
+}
+
+@media (hover:hover) and (pointer:fine){
+  .highlights li:hover{
+    transform:translateY(-4px);
+    border-color:#f4c7a8;
+    background:linear-gradient(150deg,#fff8f2 0%,#fff0e5 100%);
+    box-shadow:0 13px 28px rgba(12,13,16,.10);
+  }
+  .highlights li:hover .hic{transform:translateY(-2px);}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .highlights li,.highlights .hic{transition:none!important;}
+}
+
 </style>
 <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 </head>
